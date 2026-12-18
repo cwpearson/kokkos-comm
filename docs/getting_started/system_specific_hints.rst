@@ -99,3 +99,6 @@ Configure Kokkos Comm with MPI + RCCL enabled
     export MPICH_GPU_SUPPORT_ENABLED=1
     export MPICH_SMP_SINGLE_COPY_MODE=XPMEM
     ctest --test-dir build-kc -V
+
+The RCCL unit-test fixture assigns one GPU per local MPI rank using ``MPI_COMM_TYPE_SHARED`` and initializes Kokkos with the same device ID.
+When running multiple ranks on one node, make sure the test launcher exposes at least one GPU per local rank and preserves a consistent HIP visible-device ordering.
