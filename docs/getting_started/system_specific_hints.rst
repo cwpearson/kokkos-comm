@@ -75,12 +75,14 @@ Configure Kokkos Comm with MPI + RCCL enabled
 .. code-block:: bash
 
     # need to reset the language on the link line so compiler doesn't treat librares as hip
+    # KOKKOSCOMM_IMPL_MPI_IS_MPICH=ON since autodetection doesn't work yet for Cray PE
     cmake -S . -B build-kc \
         -DCMAKE_C_COMPILER=mpiamdclang \
         -DCMAKE_CXX_COMPILER=mpiamdclang++ \
         -DKokkos_ROOT=$(realpath install-kokkos) \
         -DKokkosComm_ENABLE_MPI=ON \
         -DKokkosComm_ENABLE_RCCL=ON \
+        -DKOKKOSCOMM_IMPL_MPI_IS_MPICH=ON \
         -DCMAKE_BUILD_TYPE=Release \
         -DKokkosComm_ENABLE_TESTS=ON \
         -Drocprim_DIR=/opt/rocm-7.2.1/lib/cmake/rocprim/ \
@@ -91,7 +93,7 @@ Configure Kokkos Comm with MPI + RCCL enabled
         -DMPIEXEC_NUMPROC_FLAG='run;-N1;-n' \
         -DMPIEXEC_PREFLAGS='--exclusive'
 
-    cmake --build build-kc -j $(nproc) --target test.core.send-recv
+    cmake --build build-kc -j $(nproc)
 
     export HSA_XNACK=1
     export MPICH_GPU_SUPPORT_ENABLED=1
